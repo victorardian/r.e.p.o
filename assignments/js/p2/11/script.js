@@ -7,11 +7,11 @@ function buy() {
     if (budget >= product) {
         budget = budget - product;
         enoughelement.style.color = "green";
-        enoughelement.innerHTML = "gekocht, " + budget;
+        enoughelement.innerHTML = "gekocht, " + budget + " over";
     }
     else {
         enoughelement.style.color = "red";
-        enoughelement.innerHTML = "niet gekocht. niet genoeg. " + budget;
+        enoughelement.innerHTML = "niet gekocht. niet genoeg. " + budget + " over";
     }
 }
 
