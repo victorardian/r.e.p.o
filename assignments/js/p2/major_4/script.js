@@ -4,14 +4,14 @@ const timerinputsecond = document.getElementById("timerinputsecond");
 const timerinputmillisecond = document.getElementById("timerinputmillisecond");
 const timeroutput = document.getElementById("timeroutput");
 const timerbuttonactivate = document.getElementById("timerbuttonactivate");
-const timerbuttonpause = document.getElementById("timerbuttonpause");
+const timerbuttontoggle = document.getElementById("timerbuttontoggle");
 
 let activatedtimer = false;
 
-let hours;
-let minutes;
-let seconds;
-let milliseconds;
+let hours = 0;
+let minutes = 0;
+let seconds = 0;
+let milliseconds = 0;
 
 timerbuttonactivate.addEventListener("click", function() {
 
@@ -47,7 +47,7 @@ timerinputhour.addEventListener("input", (event) => {
     }
 });
 
-timerbuttonpause.addEventListener("click", function() {
+timerbuttontoggle.addEventListener("click", function() {
     activatedtimer = !activatedtimer;
 });
 
@@ -74,7 +74,6 @@ setInterval(function() {
                 }
             }
         }
-        timeroutput.innerHTML = "hours: " + String(hours) + "<br>" + " " + "minutes: " + String(minutes) + "<br>" + " " +
-                                "seconds: " + String(seconds) + "<br>" + " " + "milliseconds: " + String(milliseconds) + "<br>";
+        timeroutput.innerHTML = "hours: " + hours + "<br>" + "minutes: " + minutes + "<br>" + "seconds: " + seconds + "<br>" + "milliseconds: " + milliseconds 
     }
 }, 10);
