@@ -10,28 +10,27 @@
 <body>
     <h1>
         pomodoro timer
-        <br>
-        max value: 99
-        <br>
-        min value: 0
     </h1>
     <h2 id="timeroutput">
-        hh:mm:ss:msmsmsms
+        hours: 0
+        <br>
+        minutes: 0
+        <br>
+        seconds: 0
+        <br>
+        milliseconds: 0
     </h2>
     <form>
-        <input type="text" id="timerinputhour" placeholder="hours">
-        <input type="text" id="timerinputminute" placeholder="minutes">
-        <input type="text" id="timerinputsecond" placeholder="seconds">
-        <input type="text" id="timerinputmillisecond" placeholder="milliseconds">
+        <input type="number" id="timerinputhour" placeholder="hours" value="0">
+        <input type="number" id="timerinputminute" placeholder="minutes" value="0">
+        <input type="number" id="timerinputsecond" placeholder="seconds" value="0">
+        <input type="number" id="timerinputmillisecond" placeholder="milliseconds" value="0">
     </form>
     <button id="timerbuttonactivate">
         activate
     </button>
     <button id="timerbuttonpause">
         pause
-    </button>
-    <button id="timerbuttonresume">
-        resume
     </button>
 </body>
 </html>

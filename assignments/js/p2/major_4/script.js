@@ -5,15 +5,6 @@ const timerinputmillisecond = document.getElementById("timerinputmillisecond");
 const timeroutput = document.getElementById("timeroutput");
 const timerbuttonactivate = document.getElementById("timerbuttonactivate");
 const timerbuttonpause = document.getElementById("timerbuttonpause");
-const timerbuttonresume = document.getElementById("timerbuttonresume");
-
-const valid = [
-
-];
-
-for (let i = 0; i < 100; i++) {
-    valid.push(i);
-}
 
 let activatedtimer = false;
 
@@ -23,32 +14,41 @@ let seconds;
 let milliseconds;
 
 timerbuttonactivate.addEventListener("click", function() {
-    let hourinitialized = false;
 
-    hours = timerinputhour.value;
-    minutes = timerinputminute.value;
-    seconds = timerinputsecond.value;
-    milliseconds = timerinputmillisecond.value;
-    
-    for (let numbervalid in valid) {
-        if (timerinputhour.value == numbervalid & hourinitialized == false) {
-            window.alert(hours + " is valid");
-        }
-        else if (timerinputhour.value != numbervalid & hourinitialized == false) {
-            window.alert(hours + " is invalid");
-            hours = 1;
-        }
-        hourinitialized = true;
-    }
+    hours = parseInt(timerinputhour.value);
+    minutes = parseInt(timerinputminute.value);
+    seconds = parseInt(timerinputsecond.value);
+    milliseconds = parseInt(timerinputmillisecond.value);
+
     activatedtimer = true;
+});
+
+timerinputmillisecond.addEventListener("input", (event) => {
+    if (event.target.value > 99) {
+        event.target.value = 99;
+    }
+});
+
+timerinputsecond.addEventListener("input", (event) => {
+    if (event.target.value > 59) {
+        event.target.value = 59;
+    }
+});
+
+timerinputminute.addEventListener("input", (event) => {
+    if (event.target.value > 59) {
+        event.target.value = 59;
+    }
+});
+
+timerinputhour.addEventListener("input", (event) => {
+    if (event.target.value > 99) {
+        event.target.value = 99;
+    }
 });
 
 timerbuttonpause.addEventListener("click", function() {
-    activatedtimer = false;
-});
-
-timerbuttonresume.addEventListener("click", function() {
-    activatedtimer = true;
+    activatedtimer = !activatedtimer;
 });
 
 setInterval(function() {
